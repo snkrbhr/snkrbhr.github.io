@@ -577,6 +577,19 @@
     color: var(--accent);
   }
 
+  .pub-subhead {
+    font-family: 'DM Sans', system-ui, sans-serif;
+    font-size: 0.72rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.09em;
+    color: var(--text-secondary);
+    margin: 32px 0 14px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--border);
+  }
+  .pub-subhead:first-of-type { margin-top: 0; }
+
   /* ── Responsive ── */
   @media (max-width: 720px) {
     .topnav-inner { padding: 0 16px; height: 48px; }
@@ -652,7 +665,16 @@
   <section id="about">
     <h2 class="section-title">About Me</h2>
     <p class="about-text">
-      Advised by <a href="#">Dr. Yamuna Prasad</a> at <a href="https://www.iitjammu.ac.in">IIT Jammu</a>, my research pursues two complementary threads in efficient and trustworthy deep learning. The first thread — <em>data-free neural network compression</em> — shows that intrinsic weight geometry (low-rank residual structure, NMF spectral properties, Johnson-Lindenstrauss projections) encodes sufficient information to identify redundant parameters <em>without</em> any calibration data, enabling structured pruning of LLMs such as LLaMA, OPT, Mistral, and Phi-2 at scales up to 70B parameters, as well as CNN architectures including ResNet, VGG, ConvNeXt, and ViT. The second thread — <em>adversarial robustness and model security</em> — develops probabilistic and behavioral defenses against model extraction attacks and adversarial inputs, including a session-level NMF-based query sanity-check framework targeting black-box theft of production models. Works published at <strong>EMNLP 2026</strong>, <strong>TMLR 2026</strong>, <strong>IJCNN 2025</strong>, and <strong>IEEE TCE 2026</strong>; under review at <strong>ICLR 2027</strong>.
+      Advised by <a href="https://www.iitjammu.ac.in/faculty/cse/yamuna">Dr. Yamuna Prasad</a> at <a href="https://www.iitjammu.ac.in">IIT Jammu</a>, I work on two problems in deep learning.
+    </p>
+    <p class="about-text" style="margin-top:13px;">
+      <strong>Compression without data.</strong> Most methods need calibration data or gradients to decide which weights to remove — this introduces privacy risk and breaks under distribution shift. My work takes a different path: the structure already present in a model's own parameters (low-rank residuals, NMF spectral geometry, JL projections) is sufficient to find redundant weights, with no data, no retraining, and a much smaller memory footprint. This holds from CNNs to 70B-parameter LLMs.
+    </p>
+    <p class="about-text" style="margin-top:13px;">
+      <strong>Defenses that stay unpredictable.</strong> Most model extraction defenses respond to suspicious queries with a fixed transformation — an attacker can learn and reverse it. My approach reads deviation from a model's own structure and behavior, then responds in a way that leaves nothing fixed to reverse-engineer.
+    </p>
+    <p class="about-text" style="margin-top:13px;">
+      Published at <strong>EMNLP 2026</strong>, <strong>TMLR 2026</strong>, <strong>IJCNN 2025</strong>, and <strong>IEEE TCE 2026</strong>; under review at <strong>ICLR 2027</strong>.
     </p>
   </section>
 
@@ -703,7 +725,7 @@
     <ul class="news-list">
       <li class="news-item">
         <span class="news-date">Sep 2026</span>
-        <span>Probabilistic Defense Framework (MisGUIDE/PD) accepted at <strong>IEEE Transactions on Consumer Electronics (TCE)</strong>.</span>
+        <span>Probabilistic Defense Framework accepted at <strong>IEEE Transactions on Consumer Electronics (TCE)</strong>, Q1.</span>
       </li>
       <li class="news-item">
         <span class="news-date">Oct 2026</span>
@@ -722,45 +744,10 @@
 
   <section id="publications">
     <h2 class="section-title">Publications</h2>
+
+    <h3 class="pub-subhead">Published</h3>
     <div class="pub-list">
 
-      <!-- LILA (Under Review — ICLR 2027) -->
-      <div class="pub-item">
-        <div class="pub-thumb">ICLR<br>2027<br>Under<br>Review</div>
-        <div>
-          <span class="pub-venue-badge">ICLR 2027</span>
-          <div class="pub-title">LILA: Data-Free Structured Pruning of LLMs via NMF Spectral Geometry</div>
-          <div class="pub-authors"><strong>S. Behera</strong>, D. Singh, A. Agnihotri, R.K. Choudhary, S. Ahlawat, Y. Prasad</div>
-          <div class="pub-venue">Under Review — ICLR 2027</div>
-          <div class="pub-links">
-            <a href="https://arxiv.org/abs/2609.11163" class="pub-link" target="_blank" rel="noopener">arXiv</a>
-          </div>
-        </div>
-      </div>
-
-      <!-- FastLILA (In Progress) -->
-      <div class="pub-item">
-        <div class="pub-thumb">In<br>Progress</div>
-        <div>
-          <span class="pub-venue-badge">In Progress</span>
-          <div class="pub-title">FastLILA: Johnson-Lindenstrauss Projections for Scalable Data-Free Spectral LLM Pruning</div>
-          <div class="pub-authors"><strong>S. Behera</strong>, Y. Prasad</div>
-          <div class="pub-venue">In Progress</div>
-        </div>
-      </div>
-
-      <!-- SAND (In Progress) -->
-      <div class="pub-item">
-        <div class="pub-thumb">In<br>Progress<br>IEEE S&amp;P</div>
-        <div>
-          <span class="pub-venue-badge">In Progress</span>
-          <div class="pub-title">Stateful Query Sanity Check (SAND): Session-Level Model Extraction Defense via NMF Behavioral Analysis on Sliding Query Windows</div>
-          <div class="pub-authors"><strong>S. Behera</strong>, M.K. Gurve, Y. Prasad</div>
-          <div class="pub-venue">In Progress — Targeting IEEE Symposium on Security and Privacy (S&amp;P)</div>
-        </div>
-      </div>
-
-      <!-- SARATHI -->
       <div class="pub-item">
         <div class="pub-thumb">EMNLP<br>2026</div>
         <div>
@@ -769,12 +756,13 @@
           <div class="pub-authors"><strong>S. Behera</strong>, D. Singh, S. Ahlawat, Y. Prasad</div>
           <div class="pub-venue">Empirical Methods in Natural Language Processing (EMNLP), 2026 — Main Conference</div>
           <div class="pub-links">
+            <a href="https://aclanthology.org/2026.emnlp-main.1415/" class="pub-link" target="_blank" rel="noopener">ACL Anthology</a>
             <a href="https://arxiv.org/abs/2610.15514" class="pub-link" target="_blank" rel="noopener">arXiv</a>
+            <a href="https://github.com/snkrbhr/SARATHI" class="pub-link" target="_blank" rel="noopener">Code</a>
           </div>
         </div>
       </div>
 
-      <!-- YOPO -->
       <div class="pub-item">
         <div class="pub-thumb">TMLR<br>Jul 2026</div>
         <div>
@@ -783,41 +771,41 @@
           <div class="pub-authors"><strong>S. Behera</strong>, A. Kumar, M.K. Gurve, S. Ahlawat, Y. Prasad</div>
           <div class="pub-venue">Transactions on Machine Learning Research (TMLR), Jul 2026</div>
           <div class="pub-links">
+            <a href="https://openreview.net/forum?id=J78UavuUUA" class="pub-link" target="_blank" rel="noopener">OpenReview</a>
             <a href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=fvnEWkIAAAAJ&citation_for_view=fvnEWkIAAAAJ:W7OEmFMy1HYC" class="pub-link" target="_blank" rel="noopener">Scholar</a>
           </div>
         </div>
       </div>
 
-      <!-- MisGUIDE / TCE -->
       <div class="pub-item">
         <div class="pub-thumb">IEEE TCE<br>Q1<br>2026</div>
         <div>
           <span class="pub-venue-badge">IEEE TCE</span>
-          <div class="pub-title">Probabilistic Defense Framework for Enhancing Model Security Against Extraction Attacks</div>
+          <div class="pub-title">Probabilistic Defense Framework Against Data-Free Model Extraction Attacks using Transformer-Based OOD Detection</div>
           <div class="pub-authors">M.K. Gurve, <strong>S. Behera</strong>, Lekhraj, C.S. Tyagi, A. Vidyarthi, Y. Prasad</div>
           <div class="pub-venue">IEEE Transactions on Consumer Electronics (TCE), Q1, 2026</div>
           <div class="pub-links">
+            <a href="https://ieeexplore.ieee.org/document/11711175" class="pub-link" target="_blank" rel="noopener">IEEE Xplore</a>
             <a href="https://arxiv.org/abs/2403.18580" class="pub-link" target="_blank" rel="noopener">arXiv</a>
             <a href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=fvnEWkIAAAAJ&citation_for_view=fvnEWkIAAAAJ:roLk4NBRz8UC" class="pub-link" target="_blank" rel="noopener">Scholar</a>
           </div>
         </div>
       </div>
 
-      <!-- IPI-CVx -->
       <div class="pub-item">
-        <div class="pub-thumb">IJCNN<br>2025</div>
+        <div class="pub-thumb">IJCNN<br>2025<br>Oral</div>
         <div>
           <span class="pub-venue-badge">IJCNN 2025</span>
           <div class="pub-title">IPI-CVx: Explainable and Robust Detection of Intestinal Parasites Using Augmentation-Based Supervised Target Learning</div>
           <div class="pub-authors"><strong>S. Behera</strong>, A. Kumar, S. Ahlawat, Y. Prasad</div>
           <div class="pub-venue">International Joint Conference on Neural Networks (IJCNN), 2025 — Oral Presentation</div>
           <div class="pub-links">
+            <a href="https://ieeexplore.ieee.org/document/11228975" class="pub-link" target="_blank" rel="noopener">IEEE Xplore</a>
             <a href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=fvnEWkIAAAAJ&citation_for_view=fvnEWkIAAAAJ:LkGwnXOMwfcC" class="pub-link" target="_blank" rel="noopener">Scholar</a>
           </div>
         </div>
       </div>
 
-      <!-- Cluster Computing -->
       <div class="pub-item">
         <div class="pub-thumb">Cluster<br>Computing<br>Q1</div>
         <div>
@@ -826,12 +814,12 @@
           <div class="pub-authors">M.K. Gurve, <strong>S. Behera</strong>, Y. Prasad, Nitin</div>
           <div class="pub-venue">Cluster Computing (Q1, Springer), 2025</div>
           <div class="pub-links">
+            <a href="https://doi.org/10.1007/s10586-025-05181-8" class="pub-link" target="_blank" rel="noopener">DOI</a>
             <a href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=fvnEWkIAAAAJ&citation_for_view=fvnEWkIAAAAJ:_FxGoFyzp5QC" class="pub-link" target="_blank" rel="noopener">Scholar</a>
           </div>
         </div>
       </div>
 
-      <!-- ISOCC 2024 -->
       <div class="pub-item">
         <div class="pub-thumb">ISOCC<br>2024</div>
         <div>
@@ -840,15 +828,11 @@
           <div class="pub-authors">M.K. Gurve, G. Kumar, <strong>S. Behera</strong>, Y. Prasad, S. Ahlawat</div>
           <div class="pub-venue">International SoC Design Conference (ISOCC), Sapporo, Japan, 2024</div>
           <div class="pub-links">
+            <a href="https://ieeexplore.ieee.org/document/10762607" class="pub-link" target="_blank" rel="noopener">IEEE Xplore</a>
             <a href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=fvnEWkIAAAAJ&citation_for_view=fvnEWkIAAAAJ:eQOLeE2rZwMC" class="pub-link" target="_blank" rel="noopener">Scholar</a>
           </div>
         </div>
       </div>
-
-    </div>
-
-    <h3 style="font-family:'Playfair Display',Georgia,serif;font-size:0.95rem;font-weight:600;color:var(--text-secondary);margin-top:32px;margin-bottom:14px;padding-bottom:6px;border-bottom:1px solid var(--border);letter-spacing:0.01em;">Other Works &amp; Preprints</h3>
-    <div class="pub-list">
 
       <div class="pub-item">
         <div class="pub-thumb">ICMV<br>2022</div>
@@ -858,6 +842,7 @@
           <div class="pub-authors">A. Kumar, <strong>S. Behera</strong>, Y. Prasad</div>
           <div class="pub-venue">International Conference on Machine Vision (ICMV), 2022</div>
           <div class="pub-links">
+            <a href="https://doi.org/10.1117/12.2680090" class="pub-link" target="_blank" rel="noopener">DOI</a>
             <a href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=fvnEWkIAAAAJ&citation_for_view=fvnEWkIAAAAJ:YsMSGLbcyi4C" class="pub-link" target="_blank" rel="noopener">Scholar</a>
           </div>
         </div>
@@ -871,21 +856,8 @@
           <div class="pub-authors"><strong>S. Behera</strong>, B. Bhardwaj, A. Rose, M. Hamdaan</div>
           <div class="pub-venue">Springer Nature, 2022 &nbsp;·&nbsp; DOI: 10.1007/978-3-031-08859-9_5</div>
           <div class="pub-links">
+            <a href="https://doi.org/10.1007/978-3-031-08859-9_5" class="pub-link" target="_blank" rel="noopener">DOI</a>
             <a href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=fvnEWkIAAAAJ&citation_for_view=fvnEWkIAAAAJ:u5HHmVD_uO8C" class="pub-link" target="_blank" rel="noopener">Scholar</a>
-          </div>
-        </div>
-      </div>
-
-      <div class="pub-item">
-        <div class="pub-thumb">arXiv<br>2025</div>
-        <div>
-          <span class="pub-venue-badge">arXiv 2025</span>
-          <div class="pub-title">ONG: One-Shot NMF-based Gradient Masking for Efficient Model Sparsification</div>
-          <div class="pub-authors"><strong>S. Behera</strong>, Y. Prasad</div>
-          <div class="pub-venue">arXiv preprint arXiv:2508.12891, 2025</div>
-          <div class="pub-links">
-            <a href="https://arxiv.org/abs/2508.12891" class="pub-link" target="_blank" rel="noopener">arXiv</a>
-            <a href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=fvnEWkIAAAAJ&citation_for_view=fvnEWkIAAAAJ:WF5omc3nYNoC" class="pub-link" target="_blank" rel="noopener">Scholar</a>
           </div>
         </div>
       </div>
@@ -901,32 +873,102 @@
       </div>
 
     </div>
+
+    <h3 class="pub-subhead">Under Review</h3>
+    <div class="pub-list">
+
+      <div class="pub-item">
+        <div class="pub-thumb">ICLR<br>2027</div>
+        <div>
+          <span class="pub-venue-badge">ICLR 2027</span>
+          <div class="pub-title">LILA: Data-Free Structured Pruning of LLMs via NMF Spectral Geometry</div>
+          <div class="pub-authors"><strong>S. Behera</strong>, D. Singh, A. Agnihotri, R.K. Choudhary, S. Ahlawat, Y. Prasad</div>
+          <div class="pub-venue">Under Review — ICLR 2027</div>
+          <div class="pub-links">
+            <a href="https://arxiv.org/abs/2609.11163" class="pub-link" target="_blank" rel="noopener">arXiv</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <h3 class="pub-subhead">Preprints</h3>
+    <div class="pub-list">
+
+      <div class="pub-item">
+        <div class="pub-thumb">arXiv<br>2025</div>
+        <div>
+          <span class="pub-venue-badge">arXiv 2025</span>
+          <div class="pub-title">ONG: One-Shot NMF-based Gradient Masking for Efficient Model Sparsification</div>
+          <div class="pub-authors"><strong>S. Behera</strong>, Y. Prasad</div>
+          <div class="pub-venue">arXiv preprint arXiv:2508.12891, 2025</div>
+          <div class="pub-links">
+            <a href="https://arxiv.org/abs/2508.12891" class="pub-link" target="_blank" rel="noopener">arXiv</a>
+            <a href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=fvnEWkIAAAAJ&citation_for_view=fvnEWkIAAAAJ:WF5omc3nYNoC" class="pub-link" target="_blank" rel="noopener">Scholar</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <h3 class="pub-subhead">In Progress</h3>
+    <div class="pub-list">
+
+      <div class="pub-item">
+        <div class="pub-thumb">IEEE S&amp;P<br>Target</div>
+        <div>
+          <span class="pub-venue-badge">In Progress</span>
+          <div class="pub-title">Stateful Query Sanity Check (SAND): Session-Level Model Extraction Defense via NMF Behavioral Analysis on Sliding Query Windows</div>
+          <div class="pub-authors"><strong>S. Behera</strong>, M.K. Gurve, Y. Prasad</div>
+          <div class="pub-venue">In Progress — Targeting IEEE Symposium on Security and Privacy (S&amp;P)</div>
+        </div>
+      </div>
+
+      <div class="pub-item">
+        <div class="pub-thumb">In<br>Progress</div>
+        <div>
+          <span class="pub-venue-badge">In Progress</span>
+          <div class="pub-title">FastLILA: Johnson-Lindenstrauss Projections for Scalable Data-Free Spectral LLM Pruning</div>
+          <div class="pub-authors"><strong>S. Behera</strong>, Y. Prasad</div>
+          <div class="pub-venue">In Progress</div>
+        </div>
+      </div>
+
+    </div>
   </section>
 
   <section id="services">
     <h2 class="section-title">Services</h2>
     <div class="services-grid">
       <div class="services-sub">
-        <h4>Reviewing</h4>
+        <h4>Peer Review</h4>
         <ul>
-          <li>AAAI</li>
-          <li>IJCNN</li>
-          <li>ACL</li>
+          <li>ICLR 2027</li>
+          <li>AAAI 2026</li>
+          <li>IJCNN 2025, 2026</li>
+          <li>ACL Rolling Review (ARR)</li>
         </ul>
       </div>
       <div class="services-sub">
-        <h4>Teaching Assistance</h4>
+        <h4>Conference</h4>
         <ul>
-          <li>Artificial Intelligence, IIT Jammu</li>
-          <li>Deep Learning, IIT Jammu</li>
-          <li>C Programming, IIT Jammu</li>
-          <li>Data Structures &amp; Algorithms, IIT Jammu</li>
+          <li>Session Chair, EMNLP 2026 (Virtual)</li>
+          <li>Volunteer, EMNLP 2026</li>
         </ul>
       </div>
       <div class="services-sub">
-        <h4>Session Chair</h4>
+        <h4>Teaching</h4>
         <ul>
-          <li>EMNLP 2026 — Virtual Session Chair</li>
+          <li><strong>Head TA</strong> — Deep Learning, NLP &amp; AI, IIT Jammu (supervised 100+ student groups, 2023–26)</li>
+          <li>TA — Artificial Intelligence</li>
+          <li>TA — Data Structures &amp; Algorithms</li>
+          <li>TA — C Programming</li>
+        </ul>
+      </div>
+      <div class="services-sub">
+        <h4>Community</h4>
+        <ul>
+          <li><strong>Founder, Dhruva Club</strong> — organized 15+ interdisciplinary research seminars for 60+ students at IIT Jammu, featuring invited talks from faculty across science, consciousness, and AI (2022–present)</li>
         </ul>
       </div>
     </div>
@@ -935,11 +977,22 @@
   <section id="awards">
     <h2 class="section-title">Awards &amp; Grants</h2>
     <ul class="awards-list">
-      <li>ACM Travel Grant 2026 — to present at EMNLP 2026</li>
-      <li>INNS Student Travel Grant — International Neural Network Society; for work presented at IJCNN 2025</li>
-      <li>Inter IIT Sports Meet — 200 Meter Sprint</li>
-      <li>Runner-up, Sweden-India Mobility Hack 2021 — international smart-mobility innovation competition</li>
-      <li>Bug Bounty Recognition — C3I Hub IIT Jammu, TataCliq and TataSky, for responsible vulnerability disclosure (2019)</li>
+      <li>
+        <strong>ACM Travel Grant</strong> &nbsp;·&nbsp; 2026<br>
+        <span style="font-size:0.82rem;color:var(--text-secondary)">Awarded by ACM to present SARATHI at EMNLP 2026 Main Conference.</span>
+      </li>
+      <li>
+        <strong>INNS Student Travel Grant</strong> &nbsp;·&nbsp; 2025<br>
+        <span style="font-size:0.82rem;color:var(--text-secondary)">International Neural Network Society grant for the oral presentation of IPI-CVx at IJCNN 2025.</span>
+      </li>
+      <li>
+        <strong>Runner-up, Sweden–India Mobility Hack</strong> &nbsp;·&nbsp; 2021<br>
+        <span style="font-size:0.82rem;color:var(--text-secondary)">Placed second in a bilateral Sweden–India smart-mobility innovation competition.</span>
+      </li>
+      <li>
+        <strong>Bug Bounty Recognition</strong> &nbsp;·&nbsp; 2019<br>
+        <span style="font-size:0.82rem;color:var(--text-secondary)">Responsible disclosure of security vulnerabilities to C3I Hub IIT Jammu, TataCliq, and TataSky.</span>
+      </li>
     </ul>
   </section>
 
@@ -962,5 +1015,5 @@
 </script>
 
 <footer class="site-footer">
-  © 2026 Sankar Behera &nbsp;·&nbsp; <a href="https://www.iitjammu.ac.in">IIT Jammu</a> &nbsp;·&nbsp; Last updated Oct 2026 &nbsp;·&nbsp; <a href="mailto:sankar.behera@iitjammu.ac.in">sankar.behera@iitjammu.ac.in</a>
+  © 2026 Sankar Behera &nbsp;·&nbsp; <a href="https://www.iitjammu.ac.in">IIT Jammu</a> &nbsp;·&nbsp; Last updated Nov 2026 &nbsp;·&nbsp; <a href="mailto:sankar.behera@iitjammu.ac.in">sankar.behera@iitjammu.ac.in</a>
 </footer>
